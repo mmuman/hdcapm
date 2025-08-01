@@ -1042,7 +1042,7 @@ static void mst3367_init_setup(struct v4l2_subdev *sd)
 	MST3367_HDMI_INIT(sd);
 }
 
-static int mst3367_probe(struct i2c_client *client, const struct i2c_device_id *id)
+static int mst3367_probe(struct i2c_client *client)
 {
 	struct mst3367_platform_data *pdata = client->dev.platform_data;
 	struct mst3367_state *state;
@@ -1118,7 +1118,7 @@ err_hdl:
 	return err;
 }
 
-static int mst3367_remove(struct i2c_client *client)
+static void mst3367_remove(struct i2c_client *client)
 {
 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
 	//struct mst3367_state *state = get_mst3367_state(sd);
@@ -1132,8 +1132,6 @@ static int mst3367_remove(struct i2c_client *client)
 	v4l2_ctrl_handler_free(sd->ctrl_handler);
 
 	pr_info(KBUILD_MODNAME ": driver unloaded\n");
-
-	return 0;
 }
 
 static struct i2c_device_id mst3367_id[] = {
