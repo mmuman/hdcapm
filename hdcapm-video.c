@@ -153,7 +153,7 @@ static int vidioc_querycap(struct file *file, void  *priv, struct v4l2_capabilit
 	struct hdcapm_dev *dev = fh->dev;
 
 	strcpy(cap->driver, KBUILD_MODNAME);
-	strlcpy(cap->card, dev->name, sizeof(cap->card));
+	strscpy(cap->card, dev->name, sizeof(cap->card));
 	usb_make_path(dev->udev, cap->bus_info, sizeof(cap->bus_info));
 
 	cap->device_caps = V4L2_CAP_VIDEO_CAPTURE | V4L2_CAP_READWRITE; //| V4L2_CAP_AUDIO;
@@ -314,7 +314,7 @@ static int vidioc_enum_fmt_vid_cap(struct file *file, void *priv, struct v4l2_fm
 	if (f->index != 0)
 		return -EINVAL;
 
-	strlcpy(f->description, "MPEG", sizeof(f->description));
+	strscpy(f->description, "MPEG", sizeof(f->description));
 	f->pixelformat = V4L2_PIX_FMT_MPEG;
 	f->flags = V4L2_FMT_FLAG_COMPRESSED;
 	return 0;

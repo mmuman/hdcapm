@@ -34,6 +34,7 @@
 #include <linux/seq_file.h>
 #include <linux/firmware.h>
 #include <linux/timer.h>
+#include <linux/version.h>
 #include <media/v4l2-common.h>
 #include <media/v4l2-ctrls.h>
 #include <media/v4l2-ioctl.h>
@@ -43,6 +44,10 @@
 
 #include "hdcapm-reg.h"
 #include "kl-histogram.h"
+
+#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 3, 0)
+#define strscpy strlcpy
+#endif
 
 extern int hdcapm_i2c_scan;
 extern int hdcapm_debug;

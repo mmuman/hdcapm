@@ -309,7 +309,7 @@ int hdcapm_i2c_register(struct hdcapm_dev *dev, struct hdcapm_i2c_bus *bus, int 
 		bus->i2c_client = hdcapm_i2c0_client_template;
 
 		bus->i2c_adap.dev.parent = &dev->udev->dev;
-		strlcpy(bus->i2c_adap.name, KBUILD_MODNAME, sizeof(bus->i2c_adap.name));
+		strscpy(bus->i2c_adap.name, KBUILD_MODNAME, sizeof(bus->i2c_adap.name));
 
 		bus->i2c_adap.algo_data = bus;
 		i2c_set_adapdata(&bus->i2c_adap, bus);
@@ -323,14 +323,14 @@ int hdcapm_i2c_register(struct hdcapm_dev *dev, struct hdcapm_i2c_bus *bus, int 
 		bus->i2c_algo = hdcapm_i2c1_algo_template;
 
 		bus->i2c_adap.dev.parent = &dev->udev->dev;
-		strlcpy(bus->i2c_adap.name, KBUILD_MODNAME, sizeof(bus->i2c_adap.name));
+		strscpy(bus->i2c_adap.name, KBUILD_MODNAME, sizeof(bus->i2c_adap.name));
 		bus->i2c_adap.owner = THIS_MODULE;
 		bus->i2c_algo.udelay = i2c_udelay;
 		bus->i2c_algo.data = bus;
 		i2c_set_adapdata(&bus->i2c_adap, bus);
 		bus->i2c_adap.algo_data = &bus->i2c_algo;
 		bus->i2c_client.adapter = &bus->i2c_adap;
-		strlcpy(bus->i2c_client.name, "hdcapm gpio", I2C_NAME_SIZE);
+		strscpy(bus->i2c_client.name, "hdcapm gpio", I2C_NAME_SIZE);
 
 		hdcapm_bit_setscl(bus, 1);
 		hdcapm_bit_setsda(bus, 1);

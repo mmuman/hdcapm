@@ -552,7 +552,7 @@ static int hdcapm_usb_probe(struct usb_interface *interface, const struct usb_de
 	}
 	hdcapm_core_statistics_reset(dev);
 
-	strlcpy(dev->name, "Startech HDCAPM Encoder", sizeof(dev->name));
+	strscpy(dev->name, "Startech HDCAPM Encoder", sizeof(dev->name));
 	dev->state = STATE_STOPPED;
 	dev->udev = udev;
 
@@ -604,7 +604,7 @@ static int hdcapm_usb_probe(struct usb_interface *interface, const struct usb_de
 	/* Configure a sub-device attachment for the HDMI receiver. */
 	memset(&mst3367_pdata, 0, sizeof(mst3367_pdata));
 	memset(&mst3367_info, 0, sizeof(struct i2c_board_info));
-	strlcpy(mst3367_info.type, "mst3367", I2C_NAME_SIZE);
+	strscpy(mst3367_info.type, "mst3367", I2C_NAME_SIZE);
 
 	mst3367_pdata.some_value = 0x0;
 	mst3367_info.addr = 0x9c >> 1;
