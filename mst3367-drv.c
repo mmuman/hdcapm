@@ -802,16 +802,18 @@ static int mst3367_g_input_status(struct v4l2_subdev *sd, u32 *status)
 	return 0;
 }
 
-static int mst3367_g_parm(struct v4l2_subdev *sd, struct v4l2_streamparm *sp)
+static int mst3367_g_frame_interval(struct v4l2_subdev *sd, struct v4l2_subdev_state *, struct v4l2_subdev_frame_interval *ival)
 {
+	// TODO: use passed state instead?
 	struct mst3367_state *state = get_mst3367_state(sd);
+	memset(ival->reserved, 0, sizeof(ival->reserved));
 
 	if (state->detectedSignal && state->detectedStandard) {
-		sp->parm.capture.timeperframe.numerator = 1;
-		sp->parm.capture.timeperframe.denominator = state->detectedStandard->encoded_fps;
+		ival->interval.numerator = 1;
+		ival->interval.denominator = state->detectedStandard->encoded_fps;
 	} else {
-		sp->parm.capture.timeperframe.numerator = 0;
-		sp->parm.capture.timeperframe.denominator = 0;
+		ival->interval.numerator = 0;
+		ival->interval.denominator = 0;
 	}
 
 	return 0;
@@ -823,12 +825,12 @@ static const struct v4l2_subdev_video_ops mst3367_video_ops = {
 	.s_routing = mst3367_video_s_routing,
 	.query_dv_timings = mst3367_query_dv_timings,
 	.g_input_status = mst3367_g_input_status,
-	.g_parm = mst3367_g_parm,
 };
 
 static const struct v4l2_subdev_pad_ops mst3367_pad_ops = {
 	.enum_dv_timings = mst3367_enum_dv_timings,
 	.dv_timings_cap = mst3367_dv_timings_cap,
+	.get_frame_interval = mst3367_g_frame_interval,
 };
 
 static int mst3367_s_audio_stream(struct v4l2_subdev *sd, int enable)

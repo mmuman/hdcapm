@@ -166,9 +166,18 @@ static int vidioc_g_parm(struct file *file, void *priv, struct v4l2_streamparm *
 {
 	struct hdcapm_fh *fh = file->private_data;
 	struct hdcapm_dev *dev = fh->dev;
+	struct v4l2_subdev_frame_interval ival;
+	int ret;
+
+	ret = v4l2_subdev_call(dev->sd, pad, get_frame_interval, (struct v4l2_subdev_state *)NULL, &ival);
+	if (ret < 0)
+		return ret;
 
 	sp->parm.capture.readbuffers = 4;
-	return v4l2_subdev_call(dev->sd, video, g_parm, sp);
+	sp->parm.capture.timeperframe.numerator = ival.interval.numerator;
+	sp->parm.capture.timeperframe.denominator = ival.interval.denominator;
+
+	return 0;
 }
 
 static int vidioc_log_status(struct file *file, void *priv)
