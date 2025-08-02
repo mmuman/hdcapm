@@ -251,7 +251,7 @@ static int firmware_transition(struct hdcapm_dev *dev, int run, struct v4l2_dv_t
 		i_height = timings->bt.height;
 		htotal   = V4L2_DV_BT_FRAME_WIDTH(&timings->bt);
 		vtotal   = V4L2_DV_BT_FRAME_HEIGHT(&timings->bt);
-		if (htotal * vtotal) {
+		if ((htotal * vtotal) > 0) {
 			timing_fpsx100 = div_u64((100 * (u64)timings->bt.pixelclock), (htotal * vtotal));
 		} else {
 			pr_err(KBUILD_MODNAME ": no fps calulated\n");
