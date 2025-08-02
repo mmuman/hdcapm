@@ -17,6 +17,11 @@
 
 #include "hdcapm.h"
 
+#if LINUX_VERSION_CODE < KERNEL_VERSION(5, 7, 0)
+#define VFL_TYPE_VIDEO VFL_TYPE_GRABBER
+#endif
+
+
 #define ENCODER_MIN_BITRATE  2000000
 #define ENCODER_MAX_BITRATE 20000000
 #define ENCODER_DEF_BITRATE ENCODER_MAX_BITRATE
@@ -681,7 +686,7 @@ int hdcapm_video_register(struct hdcapm_dev *dev)
 	v4l2_ctrl_handler_setup(hdl);
 
 	video_set_drvdata(dev->v4l_device, dev);
-	ret = video_register_device(dev->v4l_device, VFL_TYPE_GRABBER, -1);
+	ret = video_register_device(dev->v4l_device, VFL_TYPE_VIDEO, -1);
 	if (ret < 0) {
 		goto fail1;
 	}
